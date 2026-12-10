@@ -29,6 +29,16 @@ import org.apache.commons.cli.help.OptionFormatter;
 
 /**
  * Default parser.
+ * <p>
+ * This parser is not thread-safe; multiple threads must not access a parser instance concurrently.
+ * Additionally, parsing resets option groups in the provided {@link Options} (setting the selected option to
+ * null), so separate parser instances used in different threads are safe only when each thread also uses its
+ * own non-shared {@code Options}.
+ * </p>
+ * <p>
+ * The same parser instance may be reused sequentially: a single thread can call {@code parse()}
+ * repeatedly on one instance without creating a new parser each time.
+ * </p>
  *
  * @since 1.3
  */
