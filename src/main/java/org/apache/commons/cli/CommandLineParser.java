@@ -20,6 +20,17 @@ package org.apache.commons.cli;
 /**
  * A class that implements the {@code CommandLineParser} interface can parse a String array according to the
  * {@link Options} specified and return a {@link CommandLine}.
+ * <p>
+ * All implementations in this library (including {@code DefaultParser}, {@code GnuParser}, {@code BasicParser}, and
+ * {@code PosixParser}) are NOT thread-safe. Multiple threads must not access a parser instance concurrently.
+ * Additionally, parsing mutates the provided {@link Options} object (for example, clearing help options and resetting
+ * option groups), so separate parser instances used in different threads are safe only when each thread also
+ * uses its own non-shared {@code Options}.
+ * </p>
+ * <p>
+ * The same parser instance may be reused sequentially: a single thread can call {@code parse()} repeatedly on one
+ * instance without creating a new parser each time.
+ * </p>
  */
 public interface CommandLineParser {
 
